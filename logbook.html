@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logbook Page</title>
+
+  <style>
+/* Hover effect for header links */
+header nav a:hover {
+  color:#007bff;
+  transition:0.3s;
+}
+
+
+/* Base layout */
+body { 
+  font-family: "sans-serif", arial ; 
+  background:#f5f5f5; 
+  margin:0; 
+  padding:20px; 
+}
+
+h2 { margin-top:40px; }
+.container { max-width:900px; margin:auto; }
+
+/* Form / Overview wrapper */
+.form-section,
+.overview-section {
+  background: transparent;
+  padding: 20px;
+  border-radius: 20px;
+  position: relative;
+  z-index: 1;
+}
+.overview-section {
+  margin-top: 60px !important;
+}
+
+/* --- FORM LAYOUT --- */
+.form-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 10px;
+}
+
+.form-section h2 {
+  width: 100%;
+}
+
+/* Form groups = 2 columns */
+.form-group {
+  width: 45%;
+}
+
+/* All input & select styling FIXED ROUND AGAIN */
+.form-section input,
+.form-section select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;    
+  border: 1px solid #ccc;
+  font-size: 14px;
+  background: white;
+}
+
+/* Description textarea smaller but rounded */
+.form-group textarea {
+  width: 97% !important;
+  height: 140px;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 10px;    
+  border: 1px solid #ccc;
+}
+.form-group:last-of-type {
+  width: 100% !important;
+}
+
+/* --- BUTTON FIXED --- */
+button { 
+  background:#007bff; 
+  color:white; 
+  padding:10px 20px;
+  font-size: 14px;
+  border:none;
+  border-radius:10px;      
+  cursor:pointer; 
+}
+button:hover { 
+  background:#0056b3;
+}
+
+/* --- TABLE --- */
+table { width:100%; border-radius: 20px; margin-top:20px; }
+th, td { 
+  padding:12px; 
+  border-bottom:1px solid #ddd; 
+  text-align:left; 
+  background: transparent;
+}
+th { background:#eee; }
+
+/* TABLE FIX — keeps table inside the neon box */
+.overview-section table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #d9dbdd;      
+    
+    border-radius: 10px;      
+    overflow: hidden;        
+    display: block;          
+  }
+
+
+/* Description preview FIX: short + no overflow */
+.desc-preview {
+  display:inline-block;
+  max-width:120px;         
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;   
+  cursor:pointer;
+  text-decoration: underline;
+}
+
+/* --- NEON BOX --- */
+.box {
+  position: relative;
+  padding: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: conic-gradient(#ffffff,#00ffff,#ecefed,#00fefe,#29f3c1);
+  animation: spin 8s linear infinite;
+  z-index: -5;
+}
+
+.box::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: #a2a2a6;
+  border-radius: 20px;
+  z-index: -1;
+  transition: 0.3s;
+}
+
+.box:hover::after {
+  background: #739096;
+  box-shadow: 0 0 25px rgba(0,255,220,0.6);
+}
+.box:hover {
+  transform: scale(1.03);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Navigation buttons */
+.glass-btn {
+  text-decoration:none;
+  color:#eaffff;
+  padding:10px 18px;
+  border-radius:12px;
+  background:linear-gradient(135deg, rgba(0,255,150,0.7), rgba(0,200,255,0.7));
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(0,255,200,0.9);
+  box-shadow:0 0 10px rgba(0,255,200,0.7);
+  transition:0.3s;
+}
+.glass-btn:hover {
+  background:linear-gradient(135deg, rgba(0,255,180,0.9), rgba(0,230,255,0.9));
+  box-shadow:0 0 16px rgba(0,255,230,1);
+  color:#016c93;
+}
+
+.table-scroll {
+    overflow-x: auto;   
+    width: 100%;
+    padding-bottom: 10px; 
+}
+
+.table-scroll table {
+    min-width: 1000px;   
+}
+.container h1 {
+  text-align: center;
+  font-size: 32px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #13533b;
+  text-shadow: 0 0 8px rgba(0, 255, 200, 0.8);
+  margin-bottom: 25px;
+}
+
+
+  </style>
+</head>
+
+<body>
+
+<header style="position:sticky; top:0; z-index:1000; padding:15px 0;">
+  <nav style="display:flex; justify-content:center; gap:20px; font-size:18px; font-weight:bold;">
+    <a href="logbook.html" class="glass-btn">LOGBOOK</a>
+    <a href="calender.html" class="glass-btn">CALENDER</a>
+    <a href="index.html" class="glass-btn">HOME</a>
+    <a href="shop.html" class="glass-btn">SHOP</a>
+    <a href="temperature.html" class="glass-btn">TEMPERATURE</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Logbook</h1>
+
+  <!-- FORM -->
+  <div class="form-section box">
+    <h2>Create New Log Entry</h2>
+
+    <div class="form-group">
+      <label>Student Name</label>
+      <input id="studentName" type="text" placeholder="Enter student name..." />
+    </div>
+
+    <div class="form-group">
+      <label>Student Number</label>
+      <input id="studentNumber" type="text" placeholder="e.g., s123456" />
+    </div>
+
+    <div class="form-group">
+      <label>Phone (optional)</label>
+      <input id="studentPhone" type="tel" placeholder="e.g., 0612345678" />
+    </div>
+
+    <div class="form-group">
+      <label>Type</label>
+      <select id="logType">
+        <option>Complaint</option>
+        <option>Activity</option>
+        <option>Idea / Suggestion</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Title</label>
+      <input id="logTitle" type="text" placeholder="Enter title..." />
+    </div>
+
+    <div class="form-group">
+      <label>Building</label>
+      <select id="logBuilding">
+        <option>Building A</option>
+        <option>Building B</option>
+        <option>Building C</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Room Number</label>
+      <input id="logRoom" type="text" placeholder="e.g., 203" />
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <select id="logCategory">
+        <option>none</option>
+        <option>Cleaning</option>
+        <option>Technical Issue</option>
+        <option>Noise</option>
+        <option>Behaviour</option>
+        <option>Contract / Payment</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Priority</label>
+      <select id="logPriority">
+        <option>none</option>
+        <option>Low</option>
+        <option>Normal</option>
+        <option>High</option>
+        <option>Urgent</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="logDescription" rows="5" placeholder="Write the details..."></textarea>
+    </div>
+
+    <button id="addLogBtn">Submit Log</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="overview-section box">
+    <h2>Log Overview</h2>
+<div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Student</th>
+          <th>Number</th>
+          <th>Phone</th>
+          <th>Type</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="logList"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+document.getElementById("addLogBtn").addEventListener("click", function () {
+
+  // Read form values
+  const studentName = document.getElementById("studentName").value;
+  const studentNumber = document.getElementById("studentNumber").value;
+  const studentPhone = document.getElementById("studentPhone").value;
+  const type = document.getElementById("logType").value;
+  const title = document.getElementById("logTitle").value;
+  const building = document.getElementById("logBuilding").value;
+  const room = document.getElementById("logRoom").value;
+  const category = document.getElementById("logCategory").value;
+  const priority = document.getElementById("logPriority").value;
+  const description = document.getElementById("logDescription").value;
+
+  if (
+    studentName.trim() === "" ||
+    studentNumber.trim() === "" ||
+    title.trim() === "" ||
+    description.trim() === ""
+  ) {
+    alert("Please fill in student name, number, title and description.");
+    return;
+  }
+
+  if (category === "none" || priority === "none") {
+    alert("Please choose category and priority.");
+    return;
+  }
+
+  const date = new Date().toLocaleDateString("nl-NL");
+
+  const preview =
+    description.length > 30 ?
+    description.slice(0, 30) + "..." :
+    description;
+
+  const newRow = document.createElement("tr");
+
+  newRow.innerHTML = `
+    <td>${date}</td>
+    <td>${studentName}</td>
+    <td>${studentNumber}</td>
+    <td>${studentPhone || "-"}</td>
+    <td>${type}</td>
+    <td>${title}</td>
+    <td>${category}</td>
+    <td><span class="desc-preview">${preview}</span></td>
+    <td class="status-cell">Open</td>
+    <td><button class="doneBtn">Done</button></td>
+  `;
+
+  document.getElementById("logList").appendChild(newRow);
+
+  newRow.querySelector(".desc-preview").addEventListener("click", function () {
+    alert(
+      "Student: " + studentName +
+      "\nNumber: " + studentNumber +
+      "\nPhone: " + (studentPhone || "-") +
+      "\nBuilding: " + building +
+      "\nRoom: " + room +
+      "\n\nDescription:\n" + description
+    );
+  });
+
+  newRow.querySelector(".doneBtn").addEventListener("click", function () {
+    newRow.querySelector(".status-cell").textContent = "Done";
+    this.style.display = "none";
+  });
+
+  document.getElementById("studentName").value = "";
+  document.getElementById("studentNumber").value = "";
+  document.getElementById("studentPhone").value = "";
+  document.getElementById("logType").selectedIndex = 0;
+  document.getElementById("logTitle").value = "";
+  document.getElementById("logBuilding").selectedIndex = 0;
+  document.getElementById("logRoom").value = "";
+  document.getElementById("logCategory").selectedIndex = 0;
+  document.getElementById("logPriority").selectedIndex = 0;
+  document.getElementById("logDescription").value = "";
+
+});
+</script>
+
+</body>
+</html>
